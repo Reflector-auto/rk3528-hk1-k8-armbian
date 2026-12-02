@@ -1,0 +1,8 @@
+[Unit]
+Description=TVBox HDMI boot retry
+After=lightdm.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/tvbox-hdmi-boot.sh
+[Install]
+WantedBy=multi-user.target

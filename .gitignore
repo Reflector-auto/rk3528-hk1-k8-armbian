@@ -1,0 +1,20 @@
+﻿# 大文件 / 固件 / 镜像不提交
+*.img
+*.img.gz
+*.7z
+*.zip
+*.deb
+*.bin
+*.dtb
+*.o
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+*~
+
+# 抓取的临时文件
+_work/
+*.log

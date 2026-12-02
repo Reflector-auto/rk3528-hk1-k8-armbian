@@ -1,0 +1,10 @@
+[Unit]
+Description=TVBox HDMI mode watchdog
+After=lightdm.service
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/tvbox-hdmi-watch.sh
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=multi-user.target

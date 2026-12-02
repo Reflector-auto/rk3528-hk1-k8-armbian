@@ -1,0 +1,9 @@
+#!/bin/bash
+# 无线网络设置：在终端里打开 nmtui（可扫描、选网络、输密码）
+export DISPLAY=:0
+export XAUTHORITY=/var/run/lightdm/root/:0
+if [ "$(id -u)" = "0" ]; then
+  su - cyz -c "DISPLAY=:0 XAUTHORITY=/var/run/lightdm/root/:0 setsid mate-terminal --title='无线网络设置' -e 'nmtui' >/dev/null 2>&1 &"
+else
+  setsid mate-terminal --title='无线网络设置' -e 'nmtui' >/dev/null 2>&1 &
+fi

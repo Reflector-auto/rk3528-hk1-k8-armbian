@@ -1,0 +1,20 @@
+#!/bin/bash
+# 用法: tvbox-vol up|down|mute|get
+export XDG_RUNTIME_DIR=/run/user/1000
+S=@DEFAULT_SINK@
+case "$1" in
+  up)   pactl set-sink-volume $S +5% ;;
+  down) pactl set-sink-volume $S -5% ;;
+  mute) pactl set-sink-mute $S toggle ;;
+  *)    ;;
+esac
+VOL=$(pactl get-sink-volume $S 2>/dev/null | grep -oE '[0-9]+%' | head -1)
+MUTE=$(pactl get-sink-mute $S 2>/dev/null | awk '{print $2}')
+if [ "$MUTE" = "yes" ]; then
+  MSG="🔇 已静音"
+else
+  MSG="🔊 音量 $VOL"
+fi
+export DISPLAY=:0
+export XAUTHORITY=/var/run/lightdm/root/:0
+notify-send -t 1200 -h int:value:"${VOL%\%}" -i audio-volume-high "$MSG" 2>/dev/null || true

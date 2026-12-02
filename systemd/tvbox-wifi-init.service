@@ -1,0 +1,10 @@
+[Unit]
+Description=TVBox SDIO re-probe for WiFi
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/tvbox-wifi-init.sh
+
+[Install]
+WantedBy=multi-user.target
